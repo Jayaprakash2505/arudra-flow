@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arudra Flow &amp; Velocity Calculator</title>
+  <meta name="description" content="Pipe velocity, pipe size and flow rate calculator by Arudra Engineers Pvt Ltd">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <span class="plate"><img src="icons/logo-full.png" alt="Arudra Chemical Cleaning" height="40"></span>
+      <button id="installBtn" class="install" hidden>Install app</button>
+    </div>
+    <div class="company">Arudra Engineers Pvt Ltd</div>
+    <h1>Flow &amp; Velocity Calculator</h1>
+  </header>
+
+  <main>
+    <div class="tabs" role="tablist" aria-label="Calculation mode">
+      <button role="tab" class="tab" data-mode="velocity" aria-selected="true">Velocity</button>
+      <button role="tab" class="tab" data-mode="size" aria-selected="false">Pipe size</button>
+      <button role="tab" class="tab" data-mode="flow" aria-selected="false">Flow rate</button>
+    </div>
+    <p id="modeHint" class="hint"></p>
+
+    <section class="card" aria-label="Inputs">
+      <div class="field" data-modes="velocity flow">
+        <label for="diameter">Pipe inside diameter</label>
+        <div class="row">
+          <input id="diameter" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 50">
+          <select id="diameterUnit" aria-label="Diameter unit">
+            <option value="inch">inch</option>
+            <option value="mm">mm</option>
+            <option value="cm">cm</option>
+            <option value="m">m</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" data-modes="velocity size">
+        <label for="flow">Pump flow</label>
+        <div class="row">
+          <input id="flow" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 100">
+          <select id="flowUnit" aria-label="Flow unit">
+            <option value="m3h">m³/hr</option>
+            <option value="Lmin">L/min</option>
+            <option value="Ls">L/s</option>
+            <option value="m3s">m³/s</option>
+            <option value="gpm">US gal/min</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" data-modes="size flow">
+        <label for="velocity">Velocity</label>
+        <div class="row">
+          <input id="velocity" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 2">
+          <span class="unit">m/s</span>
+        </div>
+        <div class="chips" aria-label="Quick velocity values">
+          <button type="button" class="chip" data-v="1.5">1.5</button>
+          <button type="button" class="chip" data-v="2">2</button>
+          <button type="button" class="chip" data-v="2.5">2.5</button>
+          <button type="button" class="chip" data-v="3">3</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="guideline">Velocity guideline</label>
+        <select id="guideline" class="full">
+          <option value="1.5">Pump suction (typical ≤ 1.5 m/s)</option>
+          <option value="3" selected>Pump discharge (typical ≤ 3 m/s)</option>
+          <option value="custom">Custom limit…</option>
+        </select>
+        <div class="row custom" id="customRow" hidden>
+          <input id="customLimit" type="number" inputmode="decimal" step="any" min="0" placeholder="Limit, e.g. 2.5">
+          <span class="unit">m/s</span>
+        </div>
+      </div>
+
+      <button id="resetBtn" class="ghost" type="button">Clear inputs</button>
+    </section>
+
+    <p id="msg" class="msg" role="alert" hidden></p>
+
+    <section id="resultCard" class="card result" aria-live="polite" hidden>
+      <div class="result-label" id="resLabel"></div>
+      <div class="result-main" id="resMain"></div>
+      <div id="status" class="status"></div>
+      <dl id="resRows" class="rows"></dl>
+      <div class="actions">
+        <button id="copyBtn" type="button">Copy</button>
+        <button id="shareBtn" type="button" hidden>Share</button>
+        <button id="saveBtn" type="button">Save</button>
+      </div>
+      <details class="working">
+        <summary>Show working</summary>
+        <pre id="steps"></pre>
+      </details>
+      <p class="note" id="resNote"></p>
+    </section>
+
+    <details class="card settings">
+      <summary>Settings</summary>
+      <div class="field">
+        <label for="decimals">Decimal places</label>
+        <select id="decimals" class="full">
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4" selected>4</option>
+          <option value="6">6</option>
+        </select>
+      </div>
+      <label class="check"><input type="checkbox" id="pi314"> Use π = 3.14 (hand-calculation style)</label>
+      <p class="note">Default uses the exact value of π, with no rounding until the final answer.</p>
+    </details>
+
+    <section class="card">
+      <div class="history-head">
+        <h2>Saved calculations</h2>
+        <button id="clearHistory" type="button" class="ghost small">Clear</button>
+      </div>
+      <ul id="history" class="history"></ul>
+      <p id="historyEmpty" class="note">Nothing saved yet. Tap “Save” on a result to keep it here.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Reference tool for quick calculations. Verify critical designs against the applicable standards and project specifications.</p>
+    <p>Arudra Engineers Pvt Ltd · v<span id="ver"></span></p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>
