@@ -1,5 +1,5 @@
 // Bump the version number whenever you publish new files.
-const CACHE = "arudra-flow-v3";
+const CACHE = "arudra-flow-v4";
 const FILES = ["./", "./index.html", "./style.css", "./script.js", "./manifest.json",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/logo-full.png"];
 

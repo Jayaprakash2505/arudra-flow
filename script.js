@@ -206,6 +206,10 @@ async function copyCurrent() {
   showToast("Copied");
 }
 
+function applyWorking() {
+  document.querySelector(".working").hidden = !$("showWorking").checked;
+}
+
 // ---- wiring ----
 function init() {
   $("ver").textContent = APP_VERSION;
@@ -214,12 +218,15 @@ function init() {
     if (saved !== null) $(id).value = saved;
   }
   $("pi314").checked = store.get("f_pi314", false);
+  $("showWorking").checked = store.get("f_showWorking", false); // hidden by default
+  applyWorking();
   $("customRow").hidden = $("guideline").value !== "custom";
 
   document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setMode(t.dataset.mode)));
   document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", () => {
     if (PERSIST.includes(el.id)) store.set("f_" + el.id, el.value);
     if (el.id === "pi314") store.set("f_pi314", el.checked);
+    if (el.id === "showWorking") { store.set("f_showWorking", el.checked); applyWorking(); }
     if (el.id === "guideline") $("customRow").hidden = el.value !== "custom";
     update();
   }));
